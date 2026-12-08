@@ -14,6 +14,15 @@ train_bed=${in_dir}/all_train.bed
 dev_bed=${in_dir}/all_dev.bed
 train_txt=${in_dir}/all_train.txt
 dev_txt=${in_dir}/all_dev.txt
+test_txt=${in_dir}/all_test.txt
+if [ -f $train_txt ] || [ -f $dev_txt ] || [ -f $test_txt ]; then
+    echo "Error: Output files already exist. Please remove them before running this script."
+    echo exists: 
+    [ -f $train_txt ] && echo "$train_txt"
+    [ -f $dev_txt ] && echo "$dev_txt"
+    [ -f $test_txt ] && echo "$test_txt"
+    exit 1
+fi
 touch $train_bed
 touch $dev_bed
 if [[ $no_txt == false ]]; then
@@ -22,7 +31,6 @@ if [[ $no_txt == false ]]; then
 fi
 if awk -v pct="$test_pct" 'BEGIN { exit !(pct > 0) }'; then
     test_bed=${in_dir}/all_test.bed
-    test_txt=${in_dir}/all_test.txt
     touch $test_bed
     test_files=$(ls ${in_dir}/*.samples.test.bed)
     if [[ $no_txt == false ]]; then

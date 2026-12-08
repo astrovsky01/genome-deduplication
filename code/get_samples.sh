@@ -80,7 +80,22 @@ fi
 if ls ${data_folder}/*.samples.dev.bed 1> /dev/null 2>&1 || ls ${data_folder}/*.samples.train.bed 1> /dev/null 2>&1; then
     read -p "Partitioned sample files already exist. Do you want to overwrite them? (y/n) " choice
     case "$choice" in
-        y|Y ) echo "Overwriting existing partitioned sample files..." && rm -f "${data_folder}"/*.samples.dev.bed "${data_folder}"/*.samples.train.bed "${data_folder}"/*.samples.test.bed;;
+        y|Y ) echo "Overwriting existing partitioned sample files..." &&
+            for file in "${data_folder}"/*.samples.dev.bed; do
+                if [ -f "$file" ]; then
+                    rm -f "$file"
+                fi
+            done
+            for file in "${data_folder}"/*.samples.train.bed; do
+                if [ -f "$file" ]; then
+                    rm -f "$file"
+                fi
+            done
+            for file in "${data_folder}"/*.samples.test.bed; do
+                if [ -f "$file" ]; then
+                    rm -f "$file"
+                fi
+            done;;
         n|N ) echo "Exiting script."; exit 1;;
         * ) echo "Invalid choice. Exiting script."; exit 1;;
     esac
@@ -90,7 +105,16 @@ fi
 if [ -f "${data_folder}/all_train.bed" ] || [ -f "${data_folder}/all_dev.bed" ] || [ -f "${data_folder}/all_test.bed" ]; then
     read -p "Combined and shuffled files already exist. Do you want to overwrite them? (y/n) " choice
     case "$choice" in
-        y|Y ) echo "Overwriting existing files..." && rm -f "${data_folder}/all_train.bed" "${data_folder}/all_dev.bed" "${data_folder}/all_test.bed";;
+        y|Y ) echo "Overwriting existing files..." && 
+            if [ -f "${data_folder}/all_train.bed" ]; then
+                rm -f "${data_folder}/all_train.bed"
+            fi
+            if [ -f "${data_folder}/all_dev.bed" ]; then
+                rm -f "${data_folder}/all_dev.bed"
+            fi
+            if [ -f "${data_folder}/all_test.bed" ]; then
+                rm -f "${data_folder}/all_test.bed"
+            fi;;
         n|N ) echo "Exiting script."; exit 1;;
         * ) echo "Invalid choice. Exiting script."; exit 1;;
     esac
@@ -99,7 +123,16 @@ fi
 if [ -f "${data_folder}/all_train.txt" ] || [ -f "${data_folder}/all_dev.txt" ] || [ -f "${data_folder}/all_test.txt" ]; then
     read -p "Combined and shuffled text files already exist. Do you want to overwrite them? (y/n) " choice
     case "$choice" in
-        y|Y ) echo "Overwriting existing text files..." && rm -f "${data_folder}/all_train.txt" "${data_folder}/all_dev.txt" "${data_folder}/all_test.txt";;
+        y|Y ) echo "Overwriting existing text files..." && 
+            if [ -f "${data_folder}/all_train.txt" ]; then
+                rm -f "${data_folder}/all_train.txt"
+            fi
+            if [ -f "${data_folder}/all_dev.txt" ]; then
+                rm -f "${data_folder}/all_dev.txt"
+            fi
+            if [ -f "${data_folder}/all_test.txt" ]; then
+                rm -f "${data_folder}/all_test.txt"
+            fi;;
         n|N ) echo "Exiting script."; exit 1;;
         * ) echo "Invalid choice. Exiting script."; exit 1;;
     esac
