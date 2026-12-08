@@ -655,6 +655,10 @@ static DedupSeqReturn deduplicate_seq(const std::string& seq, std::unordered_set
 
     for (const auto& contig : valid_contigs) {
         std::cout << "\t\tAnalyzing contig from " << contig.start << " to " << contig.end << std::endl;
+        if (contig.end - contig.start < static_cast<size_t>(min_sample_len) && !allow_whole_contigs_override) {
+            ignored_regions.push_back({contig.start, contig.end});
+            continue;
+        }
         SeqInfo seq_info(args.sample_len, k, contig.start);
         SeqInfo* seq_info_ptr = retain_info ? &seq_info : nullptr;
         size_t sample_start = contig.start; size_t max_start_idx = contig.end >= static_cast<size_t>(min_sample_len) ? contig.end - static_cast<size_t>(min_sample_len) : 0; size_t sample_offset = 0;
